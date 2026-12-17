@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Prem Web Studio creates clean, mobile-friendly websites for small businesses, shops and creators.">
+  <title>Prem Web Studio | Websites that work for your business</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121d30;
+      --panel2: #17243a;
+      --text: #f5f7fb;
+      --muted: #aab6c8;
+      --accent: #70e1c1;
+      --accent2: #9cb8ff;
+      --line: rgba(255,255,255,.11);
+      --radius: 22px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(circle at 85% 5%, #1c3150 0, transparent 28%), var(--bg);
+      color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 36px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(11,18,32,.86); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-weight: 800; letter-spacing: -.5px; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .menu { display: none; border: 1px solid var(--line); background: var(--panel); color: white; border-radius: 10px; padding: 8px 12px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-weight: 750; border: 1px solid transparent; transition: .2s; }
+    .btn-primary { color: #07151a; background: var(--accent); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(112,225,193,.18); }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+    .hero { padding: 88px 0 74px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; font-size: .75rem; }
+    h1 { font-size: clamp(2.55rem, 7vw, 5rem); line-height: 1.04; letter-spacing: -3px; margin: 14px 0 20px; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 600px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hero-card { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025)); padding: 24px; border-radius: 28px; box-shadow: 0 25px 80px rgba(0,0,0,.22); }
+    .browser { background: #0b1423; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .browser-top { padding: 12px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #71809a; }
+    .mock { padding: 22px; }
+    .mock-tag { display: inline-block; padding: 5px 9px; background: rgba(112,225,193,.12); color: var(--accent); border-radius: 7px; font-size: .7rem; font-weight: 800; }
+    .mock h3 { font-size: 1.7rem; line-height: 1.15; margin: 14px 0 8px; }
+    .mock p { color: var(--muted); font-size: .85rem; }
+    .mock-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; margin-top: 20px; }
+    .mock-tile { min-height: 68px; border-radius: 10px; background: linear-gradient(135deg,#213c54,#1a2940); padding: 12px; font-size: .75rem; color: #dce8f7; }
+    section { padding: 66px 0; }
+    .section-head { max-width: 650px; margin-bottom: 30px; }
+    h2 { font-size: clamp(1.9rem,4vw,2.8rem); letter-spacing: -1.2px; line-height: 1.15; margin: 8px 0 12px; }
+    .sub { color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .icon { width: 42px; height: 42px; display: grid; place-items: center; background: rgba(112,225,193,.12); border-radius: 13px; font-size: 1.25rem; }
+    .card h3 { margin: 15px 0 7px; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .projects { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .project { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .project-art { min-height: 155px; padding: 18px; display: flex; align-items: end; background: linear-gradient(135deg,#264f62,#14263d); }
+    .project:nth-child(2) .project-art { background: linear-gradient(135deg,#72513e,#282238); }
+    .project:nth-child(3) .project-art { background: linear-gradient(135deg,#334f8c,#18263c); }
+    .project-art span { font-size: 1.4rem; font-weight: 850; letter-spacing: -1px; }
+    .project-body { padding: 18px; }
+    .project-body p { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+    .tag { display: inline-block; margin-top: 12px; color: var(--accent); font-size: .75rem; font-weight: 750; }
+    .price { font-size: 1.8rem; font-weight: 850; margin: 12px 0; }
+    .price small { color: var(--muted); font-size: .8rem; font-weight: 500; }
+    ul.clean { list-style: none; padding: 0; margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
+    ul.clean li { margin: 8px 0; }
+    ul.clean li::before { content: "✓"; color: var(--accent); font-weight: 900; margin-right: 9px; }
+    .highlight { border-color: rgba(112,225,193,.55); background: linear-gradient(160deg,rgba(112,225,193,.10),var(--panel) 55%); }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; counter-reset: step; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .step::before { counter-increment: step; content: "0" counter(step); color: var(--accent); font-weight: 850; font-size: .8rem; }
+    .step h3 { margin: 9px 0 5px; font-size: 1rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .contact { background: linear-gradient(135deg,rgba(112,225,193,.12),rgba(156,184,255,.08)); border: 1px solid var(--line); border-radius: 28px; padding: clamp(22px,5vw,44px); display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    label { display: block; font-size: .85rem; color: var(--muted); margin: 10px 0 5px; }
+    input, textarea, select { width: 100%; padding: 12px 13px; border: 1px solid var(--line); background: #0b1423; color: white; border-radius: 11px; font: inherit; }
+    textarea { min-height: 105px; resize: vertical; }
+    .form-note { color: var(--muted); font-size: .76rem; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 62px 0 48px; gap: 28px; }
+      h1 { letter-spacing: -1.8px; }
+      .cards, .projects { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .contact { grid-template-columns: 1fr; }
+      .navlinks { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px; background: #101a2b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+      .navlinks.open { display: flex; }
+      .menu { display: inline-block; }
+      .nav .btn { display: none; }
+    }
+    @media (max-width: 390px) { .wrap { width: min(100% - 26px, var(--max)); } .steps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">PREM <span>WEB STUDIO</span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#services">Services</a><a href="#work">Portfolio</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Start a project ↗</a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Simple websites. Strong first impressions.</div>
+        <h1>Let's build a website that <em>grows</em> your business.</h1>
+        <p class="lead">I’m Prem, the person behind Prem Web Studio. I create clean, mobile-friendly websites for small businesses, shops and independent creators.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Get a free discussion ↗</a>
+          <a class="btn btn-ghost" href="#work">See sample work</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Website design preview">
+        <div class="browser">
+          <div class="browser-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <div class="mock">
+            <span class="mock-tag">YOUR BUSINESS ONLINE</span>
+            <h3>Look professional.<br>Reach more people.</h3>
+            <p>A clear, welcoming website that works beautifully on phones.</p>
+            <div class="mock-grid">
+              <div class="mock-tile">✦ About your business</div><div class="mock-tile">▦ Your services</div>
+              <div class="mock-tile">⌖ Find your location</div><div class="mock-tile">↗ Contact you</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">What I can help with</div><h2>Websites made for real businesses.</h2><p class="sub">Straightforward design, useful information and an easy way for customers to contact you.</p></div>
+        <div class="cards">
+          <article class="card"><div class="icon">🏪</div><h3>Small Business Websites</h3><p>Introduce your business, explain what you offer and help customers reach you.</p></article>
+          <article class="card"><div class="icon">🛍️</div><h3>Shop & Product Pages</h3><p>Showcase products, services, menus or collections in a clean layout.</p></article>
+          <article class="card"><div class="icon">👤</div><h3>Personal Portfolios</h3><p>Present your skills, projects and contact details in one professional place.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Sample concepts</div><h2>A few ideas for your next website.</h2><p class="sub">These are demonstration concepts, not paid client projects.</p></div>
+        <div class="projects">
+          <article class="project"><div class="project-art"><span>THE DAILY BREW ☕</span></div><div class="project-body"><h3>Café Website</h3><p>A welcoming café homepage with menu highlights, opening hours and location details.</p><span class="tag">DEMO CONCEPT · HOSPITALITY</span></div></article>
+          <article class="project"><div class="project-art"><span>FORM / FUNCTION</span></div><div class="project-body"><h3>Fashion Store</h3><p>A stylish product showcase for a clothing brand, with clear product categories.</p><span class="tag">DEMO CONCEPT · RETAIL</span></div></article>
+          <article class="project"><div class="project-art"><span>YOUR NAME HERE</span></div><div class="project-body"><h3>Personal Portfolio</h3><p>A simple profile for freelancers and creators to show their work and experience.</p><span class="tag">DEMO CONCEPT · PORTFOLIO</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Introductory pricing</div><h2>Clear starting prices.</h2><p class="sub">Final pricing depends on the number of pages, features and content required.</p></div>
+        <div class="cards">
+          <article class="card"><h3>Starter</h3><div class="price">₹1,500 <small>/ from</small></div><p>For a simple online introduction.</p><ul class="clean"><li>One-page layout</li><li>Mobile-friendly design</li><li>Contact information</li></ul></article>
+          <article class="card highlight"><h3>Business</h3><div class="price">₹3,000 <small>/ from</small></div><p>For businesses that need more detail.</p><ul class="clean"><li>Up to 3 sections/pages (agreed scope)</li><li>Services or product showcase</li><li>WhatsApp contact link</li></ul></article>
+          <article class="card"><h3>Custom</h3><div class="price">Let's talk</div><p>For a website with specific requirements.</p><ul class="clean"><li>Custom page structure</li><li>Feature discussion</li><li>Quote before work starts</li></ul></article>
+        </div>
+        <p class="form-note">Prices are introductory estimates. Domain names, paid hosting, premium tools, payment gateways and third-party services are not included unless agreed in writing.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">How it works</div><h2>A simple, clear process.</h2></div>
+        <div class="steps">
+          <div class="step"><h3>Tell me your idea</h3><p>Share your business, goals and the pages you need.</p></div>
+          <div class="step"><h3>Agree the scope</h3><p>We confirm price, timeline, content and revisions first.</p></div>
+          <div class="step"><h3>Review the draft</h3><p>You check the website on your phone and share feedback.</p></div>
+          <div class="step"><h3>Publish</h3><p>After approval and payment, we publish using the agreed hosting.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Let's talk</div>
+            <h2>Have a website idea?</h2>
+            <p class="sub">Tell me a little about your business. I’ll get back to you to discuss what you need.</p>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:24px">Prem Web Studio<br>Website design for small businesses and creators.</p>
+            <a class="btn btn-primary" style="margin-top:12px" href="https://wa.me/916009878977?text=Hello%20Prem%20Web%20Studio%2C%20I%20am%20interested%20in%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+            <p class="form-note">WhatsApp: +91 60098 78977 · Email: premjitnp32@gmail.com</p>
+          </div>
+          <form id="contactForm">
+            <label for="name">Your name</label><input id="name" name="name" placeholder="Enter your name" required>
+            <label for="email">Your email</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <label for="type">What website do you need?</label>
+            <select id="type" name="type"><option>Small business website</option><option>Restaurant or café website</option><option>Online shop / product showcase</option><option>Personal portfolio</option><option>Other</option></select>
+            <label for="message">Project details</label><textarea id="message" name="message" placeholder="Tell me about your website idea..."></textarea>
+            <button class="btn btn-primary" type="submit" style="width:100%;margin-top:14px">Prepare email ↗</button>
+            <p class="form-note">This opens your email app with a draft. Add your real email address in the code before publishing.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Prem Web Studio. All rights reserved.</span><span>Built with care · Mobile-friendly by design</span></div></footer>
+
+  <script>
+    // IMPORTANT: Replace this with your business email before publishing.
+    const BUSINESS_EMAIL = "premjitnp32@gmail.com";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navlinks = document.getElementById("navlinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navlinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navlinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (BUSINESS_EMAIL === "YOUR_EMAIL@example.com") {
+        alert("Website owner: please add your real email address in the BUSINESS_EMAIL setting in this file before publishing.");
+        return;
+      }
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Website enquiry from " + data.get("name"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\nEmail: " + data.get("email") +
+        "\nWebsite type: " + data.get("type") + "\n\nProject details:\n" + data.get("message")
+      );
+      window.location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
