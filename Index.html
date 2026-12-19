@@ -1,1 +1,142 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Game</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#202b50}
+h1{color:#54e6b0;margin:5px}
+main{padding:18px;max-width:650px;margin:auto}
+.card{background:#202b50;padding:20px;margin:15px 0;border-radius:16px}
+button{background:#54e6b0;color:#101426;border:0;padding:12px 20px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
+.cell{width:85px;height:85px;font-size:35px;background:#303d64;color:white}
+#board{display:grid;grid-template-columns:repeat(3,85px);justify-content:center;gap:5px}
+#status{margin:15px}
+.ad{border:1px dashed #8290b5;padding:20px;color:#aeb9d8;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 FRIENDS GAME</h1>
+<p>Play • Enjoy • Challenge Your Friends</p>
+</header>
+<main>
+<div class="card">
+<h2>Welcome to Friends Game!</h2>
+<p>Enjoy free games with your friends.</p>
+</div>
+
+<div class="card">
+<h2>❌⭕ Tic Tac Toe</h2>
+<p>Two players can play on the same device.</p>
+<div id="board"></div>
+<p id="status">Player X's turn</p>
+<button onclick="resetGame()">New Game</button>
+</div>
+
+<div class="card">
+<h2>✊ Rock Paper Scissors</h2>
+<button onclick="play('Rock')">✊ Rock</button>
+<button onclick="play('Paper')">✋ Paper</button>
+<button onclick="play('Scissors')">✌️ Scissors</button>
+<h3 id="result">Choose your move!</h3>
+</div>
+
+<div class="card">
+<h2>🧠 Quick Quiz</h2>
+<p id="question">What is the capital of India?</p>
+<button onclick="answer('Delhi')">Delhi</button>
+<button onclick="answer('Mumbai')">Mumbai</button>
+<button onclick="answer('Kolkata')">Kolkata</button>
+<p id="quizResult"></p>
+<button onclick="nextQuestion()">Next Question</button>
+</div>
+
+<div class="ad">
+Advertisement space
+<p>Ads can be added after advertising network approval.</p>
+</div>
+</main>
+
+<footer style="padding:25px;color:#aeb9d8">
+© 2026 Friends Game | Play Fair & Have Fun
+</footer>
+
+<script>
+let cells=Array(9).fill('');
+let player='X';
+let finished=false;
+const board=document.getElementById('board');
+
+function draw(){
+board.innerHTML='';
+cells.forEach((v,i)=>{
+let b=document.createElement('button');
+b.className='cell';
+b.textContent=v;
+b.onclick=()=>move(i);
+board.appendChild(b);
+});
+}
+function move(i){
+if(cells[i]||finished)return;
+cells[i]=player;
+draw();
+let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+if(wins.some(w=>w.every(n=>cells[n]===player))){
+document.getElementById('status').textContent=player+' wins! 🎉';
+finished=true;
+}else if(cells.every(Boolean)){
+document.getElementById('status').textContent='Draw!';
+finished=true;
+}else{
+player=player==='X'?'O':'X';
+document.getElementById('status').textContent="Player "+player+"'s turn";
+}
+}
+function resetGame(){
+cells=Array(9).fill('');
+player='X';
+finished=false;
+document.getElementById('status').textContent="Player X's turn";
+draw();
+}
+draw();
+
+function play(user){
+let choices=['Rock','Paper','Scissors'];
+let computer=choices[Math.floor(Math.random()*3)];
+let result=user===computer?'Draw!':(
+(user==='Rock'&&computer==='Scissors')||
+(user==='Paper'&&computer==='Rock')||
+(user==='Scissors'&&computer==='Paper')
+)?'You win! 🎉':'Computer wins!';
+document.getElementById('result').textContent=
+'You: '+user+' | Computer: '+computer+' — '+result;
+}
+
+let questions=[
+['What is the capital of India?','Delhi'],
+['How many days are in a week?','7'],
+['Which planet is known as the Red Planet?','Mars']
+];
+let q=0;
+function showQuestion(){
+document.getElementById('question').textContent=questions[q][0];
+document.getElementById('quizResult').textContent='';
+}
+function answer(value){
+document.getElementById('quizResult').textContent=
+value===questions[q][1]?'Correct! 🎉':'Try again!';
+}
+function nextQuestion(){
+q=(q+1)%questions.length;
+showQuestion();
+}
+</script>
+</body>
+</html>
